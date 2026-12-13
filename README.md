@@ -8,9 +8,9 @@ A full-stack, pixel-accurate clone of **Airbnb India (`https://www.airbnb.co.in`
 
 | Service | URL |
 | :--- | :--- |
-| **Frontend (Vercel)** | `https://your-airbnb-india-app.vercel.app` *(placeholder)* |
-| **Backend API (Render / Railway)** | `https://your-airbnb-india-api.onrender.com` *(placeholder)* |
-| **Interactive API Docs (Swagger)** | `https://your-airbnb-india-api.onrender.com/docs` *(local: `http://localhost:8000/docs`)* |
+| **Frontend (Vercel)** | `https://airbnb-cloneiyk.vercel.app` *(placeholder)* |
+| **Backend API (Render / Railway)** | `https://airbnb-clone-6oti.onrender.com` *(placeholder)* |
+| **Interactive API Docs (Swagger)** | `https://airbnb-clone-6oti.onrender.com/docs` *(local: `http://localhost:8000/docs`)* |
 
 ---
 
