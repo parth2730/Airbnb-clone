@@ -26,6 +26,7 @@ body {
   color: #222222;
   font-family: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 /* Hide scrollbars cleanly for horizontal category strip */
@@ -50,6 +51,15 @@ body {
   flex-wrap: wrap !important;
   justify-content: center !important;
   gap: 1.25rem !important;
+}
+
+@media (max-width: 440px) {
+  .rdp-root {
+    --rdp-day-width: 38px;
+    --rdp-day-height: 38px;
+    --rdp-day_button-width: 36px;
+    --rdp-day_button-height: 36px;
+  }
 }
 
 /* Custom Leaflet price pill marker overrides */
@@ -119,6 +129,36 @@ html.dark .bg-\[\#EBEBEB\]\/70 {
 
 html.dark .bg-\[\#FFF0F3\] {
   background-color: rgba(255, 56, 92, 0.16);
+}
+
+html.dark .bg-\[\#FFF5F5\],
+html.dark .bg-\[\#FEF2F2\] {
+  background-color: rgba(239, 68, 68, 0.14);
+}
+
+html.dark .border-\[\#FFCDD2\],
+html.dark .border-\[\#FCA5A5\] {
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+html.dark .text-\[\#B91C1C\] {
+  color: #fca5a5;
+}
+
+html.dark .bg-\[\#ECFDF5\] {
+  background-color: rgba(16, 185, 129, 0.16);
+}
+
+html.dark .text-\[\#047857\] {
+  color: #6ee7b7;
+}
+
+html.dark .bg-\[\#F3F4F6\] {
+  background-color: #27272a;
+}
+
+html.dark .text-\[\#6B7280\] {
+  color: #a1a1aa;
 }
 
 html.dark .from-white {

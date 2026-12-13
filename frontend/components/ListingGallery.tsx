@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, LayoutGrid, X } from "lucide-react";
 import { ListingImage } from "@/types";
 
@@ -12,6 +12,7 @@ interface ListingGalleryProps {
 export function ListingGallery({ title, images }: ListingGalleryProps) {
   const [mobileIndex, setMobileIndex] = useState(0);
   const [modalOpen, setModalOpen] = useState(false);
+  const mobileTrackRef = useRef<HTMLDivElement>(null);
 
   const safeImages =
     images.length > 0
@@ -28,6 +29,26 @@ export function ListingGallery({ title, images }: ListingGalleryProps) {
   const heroImage = safeImages[0];
   const sideImages = safeImages.slice(1, 5);
 
+  const handleMobileScroll = () => {
+    const el = mobileTrackRef.current;
+    if (!el || el.clientWidth === 0) return;
+    const nextIdx = Math.round(el.scrollLeft / el.clientWidth);
+    if (nextIdx !== mobileIndex && nextIdx >= 0 && nextIdx < safeImages.length) {
+      setMobileIndex(nextIdx);
+    }
+  };
+
+  const scrollToSlide = (targetIdx: number) => {
+    const el = mobileTrackRef.current;
+    if (!el) return;
+    const clamped = Math.max(0, Math.min(safeImages.length - 1, targetIdx));
+    el.scrollTo({
+      left: clamped * el.clientWidth,
+      behavior: "smooth",
+    });
+    setMobileIndex(clamped);
+  };
+
   return (
     <>
       {/* Desktop 5-Photo Mosaic Grid */}
@@ -43,7 +64,6 @@ export function ListingGallery({ title, images }: ListingGalleryProps) {
               : "h-[420px] grid-cols-1"
           }`}
         >
-          {/* Large Left Hero */}
           <button
             type="button"
             onClick={() => setModalOpen(true)}
@@ -62,7 +82,6 @@ export function ListingGallery({ title, images }: ListingGalleryProps) {
             />
           </button>
 
-          {/* Side Photos */}
           {sideImages.map((img, idx) => (
             <button
               key={img.id || idx}
@@ -91,41 +110,50 @@ export function ListingGallery({ title, images }: ListingGalleryProps) {
         </button>
       </div>
 
-      {/* Mobile Carousel */}
+      {/* Mobile Native Touch-Swipe Carousel */}
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#F7F7F7] md:hidden">
-        <img
-          src={safeImages[mobileIndex]?.url}
-          alt={`${title} photo ${mobileIndex + 1}`}
-          onClick={() => setModalOpen(true)}
-          className="h-full w-full object-cover"
-        />
+        <div
+          ref={mobileTrackRef}
+          onScroll={handleMobileScroll}
+          className="no-scrollbar flex h-full w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain touch-pan-x"
+        >
+          {safeImages.map((img, idx) => (
+            <div
+              key={img.id || idx}
+              onClick={() => setModalOpen(true)}
+              className="h-full w-full shrink-0 snap-center snap-always"
+            >
+              <img
+                src={img.url}
+                alt={`${title} photo ${idx + 1}`}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          ))}
+        </div>
 
         {safeImages.length > 1 && (
           <>
-            <button
-              type="button"
-              onClick={() =>
-                setMobileIndex((prev) =>
-                  prev === 0 ? safeImages.length - 1 : prev - 1
-                )
-              }
-              aria-label="Previous photo"
-              className="absolute left-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#222222] shadow"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                setMobileIndex((prev) =>
-                  prev === safeImages.length - 1 ? 0 : prev + 1
-                )
-              }
-              aria-label="Next photo"
-              className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#222222] shadow"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
+            {mobileIndex > 0 && (
+              <button
+                type="button"
+                onClick={() => scrollToSlide(mobileIndex - 1)}
+                aria-label="Previous photo"
+                className="absolute left-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#222222] shadow"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+            )}
+            {mobileIndex < safeImages.length - 1 && (
+              <button
+                type="button"
+                onClick={() => scrollToSlide(mobileIndex + 1)}
+                aria-label="Next photo"
+                className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#222222] shadow"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            )}
           </>
         )}
 

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Heart, Star } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
@@ -14,6 +14,7 @@ interface ListingCardProps {
 export function ListingCard({ listing }: ListingCardProps) {
   const { user, wishlistIds, toggleWishlist } = useAuth();
   const [currentIndex, setCurrentIndex] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
 
   const images =
     listing.images && listing.images.length > 0
@@ -29,22 +30,46 @@ export function ListingCard({ listing }: ListingCardProps) {
 
   const isWishlisted = user ? wishlistIds.has(listing.id) : false;
 
+  const handleTrackScroll = () => {
+    const el = trackRef.current;
+    if (!el || el.clientWidth === 0) return;
+    const nextIdx = Math.round(el.scrollLeft / el.clientWidth);
+    if (nextIdx !== currentIndex && nextIdx >= 0 && nextIdx < images.length) {
+      setCurrentIndex(nextIdx);
+    }
+  };
+
+  const scrollToSlide = (idx: number) => {
+    const el = trackRef.current;
+    if (!el) {
+      setCurrentIndex(idx);
+      return;
+    }
+    el.scrollTo({
+      left: idx * el.clientWidth,
+      behavior: "smooth",
+    });
+    setCurrentIndex(idx);
+  };
+
   const handlePrev = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+    const nextIdx = currentIndex === 0 ? images.length - 1 : currentIndex - 1;
+    scrollToSlide(nextIdx);
   };
 
   const handleNext = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    setCurrentIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+    const nextIdx = currentIndex === images.length - 1 ? 0 : currentIndex + 1;
+    scrollToSlide(nextIdx);
   };
 
   const handleDotClick = (e: React.MouseEvent, idx: number) => {
     e.preventDefault();
     e.stopPropagation();
-    setCurrentIndex(idx);
+    scrollToSlide(idx);
   };
 
   const handleWishlistClick = async (e: React.MouseEvent) => {
@@ -66,14 +91,27 @@ export function ListingCard({ listing }: ListingCardProps) {
 
   return (
     <Link href={`/listings/${listing.id}`} className="group block">
-      {/* Square Image Carousel */}
+      {/* Square Image Carousel (supports native touch-swipe + hover arrows) */}
       <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#F7F7F7]">
-        <img
-          src={images[currentIndex]?.url}
-          alt={listing.title}
-          loading="lazy"
-          className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
-        />
+        <div
+          ref={trackRef}
+          onScroll={handleTrackScroll}
+          className="no-scrollbar flex h-full w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain touch-pan-x"
+        >
+          {images.map((img, idx) => (
+            <div
+              key={img.id || idx}
+              className="h-full w-full shrink-0 snap-center snap-always"
+            >
+              <img
+                src={img.url}
+                alt={`${listing.title} photo ${idx + 1}`}
+                loading="lazy"
+                className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+              />
+            </div>
+          ))}
+        </div>
 
         {/* Subtle gradient at bottom for dot readability */}
         {images.length > 1 && (
@@ -82,7 +120,7 @@ export function ListingCard({ listing }: ListingCardProps) {
 
         {/* Top-left Badge */}
         {badgeText && (
-          <span className="absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#222222] shadow-sm">
+          <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#222222] shadow-sm">
             {badgeText}
           </span>
         )}
@@ -103,14 +141,14 @@ export function ListingCard({ listing }: ListingCardProps) {
           />
         </button>
 
-        {/* Left / Right Hover Arrows */}
+        {/* Left / Right Hover Arrows (Desktop) */}
         {images.length > 1 && (
           <>
             <button
               type="button"
               onClick={handlePrev}
               aria-label="Previous photo"
-              className="absolute left-2.5 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#222222] opacity-0 shadow-md transition hover:scale-105 hover:bg-white group-hover:opacity-100"
+              className="absolute left-2.5 top-1/2 z-10 hidden h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#222222] opacity-0 shadow-md transition hover:scale-105 hover:bg-white group-hover:opacity-100 md:flex"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -118,7 +156,7 @@ export function ListingCard({ listing }: ListingCardProps) {
               type="button"
               onClick={handleNext}
               aria-label="Next photo"
-              className="absolute right-2.5 top-1/2 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#222222] opacity-0 shadow-md transition hover:scale-105 hover:bg-white group-hover:opacity-100"
+              className="absolute right-2.5 top-1/2 z-10 hidden h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#222222] opacity-0 shadow-md transition hover:scale-105 hover:bg-white group-hover:opacity-100 md:flex"
             >
               <ChevronRight className="h-4 w-4" />
             </button>

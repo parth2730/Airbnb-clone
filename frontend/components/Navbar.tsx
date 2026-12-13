@@ -393,9 +393,9 @@ export function Navbar() {
           : "bg-gradient-to-b from-white via-white to-[#F7F7F7]"
       }`}
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-[1440px] px-3 sm:px-6 lg:px-10">
         {/* Row 1: Logo + Morphing Center (Mode Tabs <-> Compact Search Pill) + Right Actions */}
-        <div className="relative flex h-[76px] items-center justify-between gap-3">
+        <div className="relative flex h-[68px] items-center justify-between gap-2 sm:h-[76px] sm:gap-3">
           {/* Left: Airbnb Coral Logo */}
           <Link
             href="/"
@@ -409,7 +409,7 @@ export function Navbar() {
               viewBox="0 0 32 32"
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
-              className="h-8 w-8 fill-current"
+              className="h-7 w-7 fill-current sm:h-8 sm:w-8"
             >
               <path d="M16 1c2.008 0 3.463.963 4.751 3.269l.533 1.025c1.954 3.83 6.114 12.54 7.1 14.836l.145.353c.667 1.591.91 2.472.96 3.396l.01.415.001.228c0 4.062-2.877 6.478-6.357 6.478-2.224 0-4.556-1.258-6.709-3.386l-.257-.26-.172-.179h-.011l-.176.185c-2.044 2.1-4.267 3.42-6.414 3.623l-.28.017-.267.007c-3.48 0-6.357-2.416-6.357-6.478 0-1.08.258-2.063.96-3.798l.25-.6c1.055-2.467 5.158-11.096 7.03-14.79l.544-1.057C12.537 1.963 13.992 1 16 1zm0 2c-1.239 0-2.165.588-3.175 2.426l-.525.995c-1.91 3.76-5.95 12.26-6.968 14.64l-.234.561c-.595 1.464-.798 2.22-.798 3.046 0 2.948 1.99 4.478 4.357 4.478 1.716 0 3.65-1.158 5.565-3.184l.615-.672a1.48 1.48 0 0 1 2.326 0l.615.672c1.915 2.026 3.849 3.184 5.565 3.184 2.367 0 4.357-1.53 4.357-4.478 0-.826-.203-1.582-.798-3.046l-.234-.561c-1.018-2.38-5.058-10.88-6.968-14.64l-.525-.995C18.165 3.588 17.239 3 16 3zm0 11.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z" />
             </svg>
@@ -419,7 +419,7 @@ export function Navbar() {
           </Link>
 
           {/* Center Slot: Smoothly Morphs Mode Tabs <-> Compact Search Pill */}
-          <div className="relative flex flex-1 items-center justify-center">
+          <div className="relative flex min-w-0 flex-1 items-center justify-center">
             {isHomePage && !compactExpanded && (
               <nav
                 aria-label="Explore modes"
@@ -466,7 +466,7 @@ export function Navbar() {
               ref={compactPillRef}
               type="button"
               onClick={openFromCompactPill}
-              className={`flex w-full max-w-[390px] items-center justify-between rounded-full border border-[#DDDDDD] bg-white py-1.5 pl-3 pr-1.5 text-sm shadow-sm transition-all duration-300 ease-out hover:shadow-md md:max-w-[430px] ${
+              className={`flex min-w-0 w-full max-w-[230px] items-center justify-between rounded-full border border-[#DDDDDD] bg-white py-1 pl-3 pr-1 text-xs shadow-sm transition-all duration-300 ease-out hover:shadow-md sm:max-w-[390px] sm:py-1.5 sm:pr-1.5 sm:text-sm md:max-w-[430px] ${
                 isHomePage ? "md:absolute md:left-1/2 md:-translate-x-1/2" : ""
               } ${
                 showCompactHeader && !compactExpanded
@@ -474,29 +474,31 @@ export function Navbar() {
                   : "pointer-events-none hidden translate-y-5 scale-110 opacity-0 md:flex"
               }`}
             >
-              <span className="flex items-center gap-2 truncate pl-1 font-semibold text-[#222222]">
-                <HomesHouseIcon className="h-6 w-6 shrink-0" />
+              <span className="flex min-w-0 items-center gap-1.5 truncate font-semibold text-[#222222] sm:gap-2 sm:pl-1">
+                <HomesHouseIcon className="hidden h-6 w-6 shrink-0 sm:block" />
                 <span className="truncate">{compactWhere}</span>
               </span>
-              <span className="mx-2 h-5 w-px shrink-0 bg-[#DDDDDD]" />
+              <span className="mx-1.5 h-4 w-px shrink-0 bg-[#DDDDDD] sm:mx-2 sm:h-5" />
               <span className="hidden truncate font-semibold text-[#222222] sm:inline">
                 {compactWhen}
               </span>
               <span className="hidden mx-2 h-5 w-px shrink-0 bg-[#DDDDDD] sm:inline" />
-              <span className="truncate text-[#717171]">{compactWho}</span>
-              <span className="ml-2 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FF385C] text-white">
-                <Search className="h-4 w-4" />
+              <span className="min-w-0 truncate text-[#717171]">
+                {compactWho}
+              </span>
+              <span className="ml-1.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FF385C] text-white sm:ml-2 sm:h-8 sm:w-8">
+                <Search className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </span>
             </button>
           </div>
 
-          {/* Right: Switch to travelling / Become a host + Avatar Circle + Hamburger Menu Circle */}
-          <div className="z-10 flex shrink-0 items-center gap-2.5">
+          {/* Right: Switch to travelling / Become a host + Theme Toggle + User Menu */}
+          <div className="z-10 flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             {isHostPage && user?.role === "host" ? (
               <button
                 type="button"
                 onClick={handleGuestNav}
-                className="inline-flex rounded-full px-3.5 py-2 text-sm font-semibold text-[#222222] transition hover:bg-[#EBEBEB]/70"
+                className="hidden rounded-full px-3.5 py-2 text-sm font-semibold text-[#222222] transition hover:bg-[#EBEBEB]/70 sm:inline-flex"
               >
                 Switch to travelling
               </button>
@@ -504,7 +506,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={handleHostNav}
-                className="hidden rounded-full px-3.5 py-2 text-sm font-semibold text-[#222222] transition hover:bg-[#EBEBEB]/70 sm:inline-flex"
+                className="hidden rounded-full px-3.5 py-2 text-sm font-semibold text-[#222222] transition hover:bg-[#EBEBEB]/70 md:inline-flex"
               >
                 {user?.role === "host" ? "Switch to hosting" : "Become a host"}
               </button>
@@ -520,7 +522,7 @@ export function Navbar() {
               title={
                 theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
               }
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#DDDDDD] bg-white text-[#222222] transition hover:shadow-md"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DDDDDD] bg-white text-[#222222] transition hover:shadow-md sm:h-10 sm:w-10"
             >
               {theme === "dark" ? (
                 <Sun className="h-4 w-4 text-amber-400" />
@@ -530,11 +532,37 @@ export function Navbar() {
             </button>
 
             <div ref={menuRef} className="relative flex items-center gap-2">
+              {/* Mobile: Combined compact Menu + Avatar pill so it never overflows */}
+              <button
+                type="button"
+                onClick={() => setMenuOpen((prev) => !prev)}
+                aria-label="Open account menu"
+                className="flex items-center gap-1.5 rounded-full border border-[#DDDDDD] bg-white py-1 pl-2.5 pr-1 text-[#222222] shadow-sm sm:hidden"
+              >
+                <Menu className="h-4 w-4" />
+                {user?.avatar_url ? (
+                  <img
+                    src={user.avatar_url}
+                    alt={user.name}
+                    className="h-7 w-7 rounded-full object-cover"
+                  />
+                ) : user ? (
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#222222] text-xs font-bold text-white">
+                    {user.name.charAt(0).toUpperCase()}
+                  </span>
+                ) : (
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#717171] text-white">
+                    <UserIcon className="h-3.5 w-3.5" />
+                  </span>
+                )}
+              </button>
+
+              {/* Desktop: Separate Avatar + Hamburger circles matching airbnb.co.in */}
               <button
                 type="button"
                 onClick={() => setMenuOpen((prev) => !prev)}
                 aria-label="Account profile"
-                className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[#DDDDDD] bg-[#F2F2F2] text-sm font-bold text-[#222222] transition hover:shadow-md"
+                className="hidden h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[#DDDDDD] bg-[#F2F2F2] text-sm font-bold text-[#222222] transition hover:shadow-md sm:flex"
               >
                 {user?.avatar_url ? (
                   <img
@@ -555,13 +583,13 @@ export function Navbar() {
                 type="button"
                 onClick={() => setMenuOpen((prev) => !prev)}
                 aria-label="User menu"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EBEBEB]/80 text-[#222222] transition hover:bg-[#E2E2E2]"
+                className="hidden h-10 w-10 items-center justify-center rounded-full bg-[#EBEBEB]/80 text-[#222222] transition hover:bg-[#E2E2E2] sm:flex"
               >
                 <Menu className="h-4 w-4" />
               </button>
 
               {menuOpen && (
-                <div className="absolute right-0 top-12 z-50 w-72 overflow-hidden rounded-2xl border border-[#EBEBEB] bg-white py-2 shadow-[0_8px_28px_rgba(0,0,0,0.14)]">
+                <div className="absolute right-0 top-12 z-50 w-[min(18rem,calc(100vw-24px))] overflow-hidden rounded-2xl border border-[#EBEBEB] bg-white py-2 shadow-[0_8px_28px_rgba(0,0,0,0.14)]">
                   {user && (
                     <div className="border-b border-[#EBEBEB] px-4 py-3">
                       <div className="flex items-center justify-between gap-2">
@@ -764,12 +792,50 @@ export function Navbar() {
           </div>
         </div>
 
+        {/* Mobile Mode Tabs Strip (All / Homes / Experiences / Services) */}
+        {isHomePage && !compactExpanded && !showCompactHeader && (
+          <nav
+            aria-label="Mobile explore modes"
+            className="no-scrollbar flex items-center justify-around gap-1 overflow-x-auto pb-2 pt-0.5 md:hidden"
+          >
+            {(
+              [
+                { id: "all", label: "All", Icon: AllGlobeIcon },
+                { id: "homes", label: "Homes", Icon: HomesHouseIcon },
+                {
+                  id: "experiences",
+                  label: "Experiences",
+                  Icon: ExperiencesBalloonIcon,
+                },
+                { id: "services", label: "Services", Icon: ServicesBellIcon },
+              ] as const
+            ).map(({ id, label, Icon }) => {
+              const isActive = activeNavTab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => handleTabSelect(id)}
+                  className={`flex shrink-0 items-center gap-1.5 border-b-2 px-2 py-1.5 text-xs transition ${
+                    isActive
+                      ? "border-[#222222] font-semibold text-[#222222]"
+                      : "border-transparent font-medium text-[#717171]"
+                  }`}
+                >
+                  <Icon className="h-6 w-6 shrink-0" />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        )}
+
         {/* Row 2: Segmented airbnb.co.in Search Bar (Where | When | Who + Expanding Search CTA) */}
         <div
           ref={searchBarContainerRef}
           className={`relative transition-all duration-300 ease-out ${
             showFullSearchRow
-              ? "max-h-[110px] translate-y-0 scale-100 pb-4 pt-1 opacity-100"
+              ? "max-h-[110px] translate-y-0 scale-100 pb-3.5 pt-1 opacity-100 sm:pb-4"
               : "pointer-events-none max-h-0 -translate-y-4 scale-90 overflow-hidden pb-0 pt-0 opacity-0"
           }`}
         >
@@ -784,7 +850,7 @@ export function Navbar() {
             {/* Segment 1: WHERE */}
             <div
               onClick={() => openSegment("where")}
-              className={`relative flex-1 cursor-pointer rounded-full px-6 py-3 transition ${
+              className={`relative min-w-0 flex-1 cursor-pointer rounded-full px-4 py-2.5 transition sm:px-6 sm:py-3 ${
                 activeSegment === "where"
                   ? "bg-white shadow-[0_6px_20px_rgba(0,0,0,0.12)]"
                   : isAnySegmentOpen
@@ -792,10 +858,10 @@ export function Navbar() {
                   : "hover:bg-[#F7F7F7]"
               }`}
             >
-              <label className="block cursor-pointer text-xs font-semibold text-[#222222]">
+              <label className="block cursor-pointer text-[11px] font-semibold text-[#222222] sm:text-xs">
                 Where
               </label>
-              <div className="flex items-center gap-1">
+              <div className="flex min-w-0 items-center gap-1">
                 <input
                   type="text"
                   value={locationInput}
@@ -805,7 +871,7 @@ export function Navbar() {
                     if (activeSegment !== "where") setActiveSegment("where");
                   }}
                   placeholder="Search destinations"
-                  className="w-full bg-transparent text-sm font-medium text-[#222222] placeholder-[#717171] outline-none"
+                  className="min-w-0 w-full bg-transparent text-xs font-medium text-[#222222] placeholder-[#717171] outline-none sm:text-sm"
                 />
                 {locationInput && activeSegment === "where" && (
                   <button
@@ -814,7 +880,7 @@ export function Navbar() {
                       e.stopPropagation();
                       setLocationInput("");
                     }}
-                    className="rounded-full p-0.5 text-[#717171] hover:bg-[#EBEBEB]"
+                    className="shrink-0 rounded-full p-0.5 text-[#717171] hover:bg-[#EBEBEB]"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -830,7 +896,7 @@ export function Navbar() {
               onClick={() =>
                 setActiveSegment((prev) => (prev === "when" ? null : "when"))
               }
-              className={`hidden flex-1 rounded-full px-6 py-3 text-left transition sm:block ${
+              className={`hidden min-w-0 flex-1 rounded-full px-6 py-3 text-left transition sm:block ${
                 activeSegment === "when"
                   ? "bg-white shadow-[0_6px_20px_rgba(0,0,0,0.12)]"
                   : isAnySegmentOpen
@@ -850,12 +916,12 @@ export function Navbar() {
               </div>
             </button>
 
-            {!isAnySegmentOpen && <div className="hidden h-7 w-px bg-[#DDDDDD] sm:block" />}
+            {!isAnySegmentOpen && <div className="h-6 w-px shrink-0 bg-[#DDDDDD] sm:h-7" />}
 
             {/* Segment 3: WHO + Coral Search Button */}
             <div
               onClick={() => openSegment("who")}
-              className={`flex flex-[1.15] cursor-pointer items-center justify-between rounded-full py-1.5 pl-6 pr-2 transition ${
+              className={`flex min-w-0 flex-1 cursor-pointer items-center justify-between rounded-full py-1 pl-3.5 pr-1.5 transition sm:flex-[1.15] sm:py-1.5 sm:pl-6 sm:pr-2 ${
                 activeSegment === "who"
                   ? "bg-white shadow-[0_6px_20px_rgba(0,0,0,0.12)]"
                   : isAnySegmentOpen
@@ -863,10 +929,12 @@ export function Navbar() {
                   : "hover:bg-[#F7F7F7]"
               }`}
             >
-              <div className="min-w-0 pr-2">
-                <div className="text-xs font-semibold text-[#222222]">Who</div>
+              <div className="min-w-0 pr-1.5 sm:pr-2">
+                <div className="text-[11px] font-semibold text-[#222222] sm:text-xs">
+                  Who
+                </div>
                 <div
-                  className={`truncate text-sm ${
+                  className={`truncate text-xs sm:text-sm ${
                     draftWhoParts.length > 0
                       ? "font-semibold text-[#222222]"
                       : "text-[#717171]"
@@ -879,8 +947,8 @@ export function Navbar() {
               <button
                 type="submit"
                 onClick={(e) => e.stopPropagation()}
-                className={`flex h-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#FF385C] to-[#E31C5F] text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:brightness-95 ${
-                  isAnySegmentOpen ? "gap-2 px-5" : "w-12"
+                className={`flex h-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#FF385C] to-[#E31C5F] text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:brightness-95 sm:h-12 sm:text-sm ${
+                  isAnySegmentOpen ? "gap-1.5 px-3.5 sm:gap-2 sm:px-5" : "w-10 sm:w-12"
                 }`}
               >
                 <Search className="h-4 w-4 stroke-[2.5]" />
@@ -888,6 +956,32 @@ export function Navbar() {
               </button>
             </div>
           </form>
+
+          {/* Mobile Quick Segment Tabs inside Popover (so mobile users can jump to Dates / When easily!) */}
+          {isAnySegmentOpen && (
+            <div className="mt-2.5 flex justify-center gap-2 sm:hidden">
+              {(
+                [
+                  { id: "where", label: "Where" },
+                  { id: "when", label: "Dates" },
+                  { id: "who", label: "Guests" },
+                ] as const
+              ).map((seg) => (
+                <button
+                  key={seg.id}
+                  type="button"
+                  onClick={() => setActiveSegment(seg.id)}
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                    activeSegment === seg.id
+                      ? "bg-[#222222] text-white"
+                      : "border border-[#DDDDDD] bg-white text-[#222222]"
+                  }`}
+                >
+                  {seg.label}
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* POPOVER 1: WHERE (Left-aligned) */}
           {activeSegment === "where" && (
@@ -952,7 +1046,7 @@ export function Navbar() {
 
           {/* POPOVER 2: WHEN (Centered Dual-Month Calendar + Dates/Flexible) */}
           {activeSegment === "when" && (
-            <div className="absolute left-0 right-0 top-full z-50 mx-auto mt-3 max-w-[760px] rounded-3xl border border-[#EBEBEB] bg-white p-6 shadow-[0_12px_40px_rgba(0,0,0,0.16)]">
+            <div className="absolute left-0 right-0 top-full z-50 mx-auto mt-3 max-h-[70vh] max-w-[760px] overflow-y-auto rounded-3xl border border-[#EBEBEB] bg-white p-4 shadow-[0_12px_40px_rgba(0,0,0,0.16)] sm:p-6">
               {/* Dates / Flexible Pill Switcher */}
               <div className="mb-5 flex justify-center">
                 <div className="inline-flex rounded-full bg-[#EBEBEB] p-1">
@@ -1052,7 +1146,7 @@ export function Navbar() {
           {/* POPOVER 3: WHO (Right-aligned Adults / Children / Infants / Pets) */}
           {activeSegment === "who" && (
             <div className="absolute left-0 right-0 top-full z-50 mx-auto mt-3 flex max-w-[850px] justify-end">
-              <div className="w-full max-w-[400px] rounded-3xl border border-[#EBEBEB] bg-white p-6 shadow-[0_12px_40px_rgba(0,0,0,0.16)]">
+              <div className="max-h-[70vh] w-full max-w-[400px] overflow-y-auto rounded-3xl border border-[#EBEBEB] bg-white p-5 shadow-[0_12px_40px_rgba(0,0,0,0.16)] sm:p-6">
                 {[
                   {
                     label: "Adults",

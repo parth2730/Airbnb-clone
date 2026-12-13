@@ -1,5 +1,7 @@
 "use client";
 
+
+
 import React, { useRef } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, Heart, Star } from "lucide-react";
@@ -89,7 +91,7 @@ export function CuratedCarouselSection({
             <Link
               key={item.id}
               href={`/listings/${item.id}`}
-              className="group w-[190px] shrink-0 sm:w-[208px]"
+              className="group w-[172px] shrink-0 sm:w-[208px]"
             >
               <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-[#F7F7F7]">
                 <img
